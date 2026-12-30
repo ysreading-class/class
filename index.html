@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>윤선쌤의 독서수업</title>
+<meta name="claude:search" content="독서수업 학습 관리 앱. 학생은 선생님이 보내 준 개인 링크로 들어가 이번 책의 활동을 보고 종이 활동지 사진이나 글을 올립니다. 선생님은 구글 계정으로 로그인해 첨삭하고 다시 쓰기를 요청하며, 반과 학생, 책과 활동을 관리합니다. 학부모는 자녀 기록을 봅니다. 온라인 과제 제출함과 비슷합니다.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="윤선쌤 독서수업">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121826);--ink:light-dark(#18233a,#edf1fa);--mute:light-dark(#5b6680,#a6b0c6);--card:light-dark(#f2f5fb,#1c2436);--line:light-dark(#dbe2ef,#2c3650);--main:#2457c5;--sun:#ffc93c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;background:var(--bg);color:#18233a;color:var(--ink);font:16px/1.6 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;overflow-x:hidden}
+h1,h2,h3{line-height:1.25;margin:0;font-weight:800}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;background:#f2f5fb;background:var(--card)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #2457c5;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.btn{background:#2457c5;color:#fff;font-weight:700}.btn2{background:#ffc93c;color:#18233a;font-weight:700}.warn{background:#ffe3d6;color:#8a2c00}
+input,select,textarea{border:2px solid #dbe2ef;border:2px solid var(--line);border-radius:10px;min-height:44px;padding:8px 12px;background:transparent;width:100%}
+textarea{min-height:140px;resize:vertical;line-height:1.7}
+label{display:grid;gap:4px;font-weight:700;font-size:15px}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+.muted{color:#5b6680;color:var(--mute);font-size:14px;font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:#2457c5;color:#fff;padding:28px 0 32px}
+.hero h1{font-size:34px}
+.hero p{margin:6px 0 0;opacity:.9}
+.bar{position:sticky;top:0;z-index:5;background:#fff;background:var(--bg);border-bottom:2px solid #dbe2ef;border-bottom:2px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:10px;padding:10px 16px}
+.bar h2{font-size:20px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.card{background:#f2f5fb;background:var(--card);border-radius:16px;padding:16px}
+.list{display:grid;gap:10px;margin:12px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.item{display:flex;gap:12px;align-items:center;background:#f2f5fb;background:var(--card);border-radius:14px;padding:12px 14px;text-align:left;width:100%;min-height:60px;flex-wrap:wrap}
+.item .t{flex:1 1 200px}.item b{display:block}
+.chip{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.c-none{background:#dbe2ef;color:#5b6680}.c-wait{background:#fff1c2;color:#6b4e00}.c-redo{background:#ffe3d6;color:#8a2c00}.c-ok{background:#d3f4dd;color:#155c2c}
+.sec{margin-top:24px}.sec>h3{font-size:19px;margin-bottom:6px}
+.prompt{background:#fff8e1;color:#18233a;border-left:6px solid #ffc93c;border-radius:10px;padding:12px 14px;white-space:pre-wrap}
+.log{display:grid;gap:10px;margin:14px 0}
+.msg{border-radius:14px;padding:12px 14px;max-width:92%}
+.msg.s{background:#f2f5fb;background:var(--card);justify-self:start}
+.msg.t{background:#e6efff;color:#18233a;justify-self:end;border:2px solid #c8d8ff}
+.msg .h{font-size:13px;color:#5b6680;margin-bottom:4px}
+.msg img{display:block;max-width:100%;max-height:420px;border-radius:10px;cursor:zoom-in;background:#fff;min-height:60px}
+.msg p{margin:0;white-space:pre-wrap}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px}.tabs button{flex:none}.tabs .on{background:#18233a;color:#fff}
+.pin{max-width:340px;margin:40px auto;display:grid;gap:14px;text-align:center;padding:0 16px}
+.pin input{text-align:center;font-size:30px;letter-spacing:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#18233a;color:#fff;padding:10px 18px;border-radius:99px;z-index:30;max-width:90vw;text-align:center}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:40;display:flex;align-items:center;justify-content:center;padding:12px}
+.zoom img{max-width:100%;max-height:100%}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid #dbe2ef;padding:8px 6px;text-align:center;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.form{display:grid;gap:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.note{font-size:13px;color:#5b6680;margin-top:18px}
+.badge{background:#d9480f;color:#fff;border-radius:99px;padding:0 8px;font-size:13px;margin-left:4px}
+.copybox{width:100%;min-height:160px;font-size:14px}
+.demo{background:#fff1c2;color:#6b4e00;font-size:13px;text-align:center;padding:6px 10px}
+</style>
+<div id="app"><header class="hero"><div class="wrap"><h1>윤선쌤의 독서수업</h1><p>불러오는 중입니다…</p></div></header></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+(function(){
+/* ───── 설정 ───── */
+var CFG={apiKey:"AIzaSyAJ6ErOsAsWTeqdjesqLETNeAKTFR966sw",authDomain:"yunseon-class.firebaseapp.com",projectId:"yunseon-class",storageBucket:"yunseon-class.firebasestorage.app",messagingSenderId:"596823932930",appId:"1:596823932930:web:0b5b3f9f52b9cd83c8271b"};
+var MODES={photo:'사진 올리기',text:'직접 쓰기',both:'사진 또는 글'};
+var ST={none:['아직 안 함','c-none'],wait:['확인 기다리는 중','c-wait'],redo:['다시 써 보기','c-redo'],ok:['완료','c-ok']};
+
+/* ───── 도우미 ───── */
+function rid(n){var a='abcdefghijkmnpqrstuvwxyz23456789',s='',r=new Uint32Array(n);(window.crypto||window.msCrypto).getRandomValues(r);for(var i=0;i<n;i++)s+=a[r[i]%a.length];return s}
+function pin4(){return String(1000+Math.floor(Math.random()*9000))}
+function pad(n){return(n<10?'0':'')+n}
+function now(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2600)}
+function fail(e){console.error(e);toast('저장하지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.')}
+
+/* ───── 저장소: Firebase 또는 체험용 ───── */
+var DB,DEMO=false;
+function useFirebase(){
+ firebase.initializeApp(CFG);var fs=firebase.firestore(),au=firebase.auth();
+ function pack(s){var d=s.data();d.id=s.id;d._path=s.ref.path;return d}
+ DB={
+  get:function(p){return fs.doc(p).get().then(function(s){return s.exists?pack(s):null})},
+  set:function(p,d){return fs.doc(p).set(d,{merge:true})},
+  put:function(p,d){return fs.doc(p).set(d)},
+  del:function(p){return fs.doc(p).delete()},
+  list:function(c){return fs.collection(c).get().then(function(q){return q.docs.map(pack)})},
+  watch:function(c,cb){return fs.collection(c).onSnapshot(function(q){cb(q.docs.map(pack))},function(e){console.error(e)})},
+  watchGroup:function(n,cb){return fs.collectionGroup(n).onSnapshot(function(q){cb(q.docs.map(pack))},function(e){console.error(e);toast('기록을 불러오지 못했어요. 보안 규칙을 확인해 주세요.')})},
+  onAuth:function(cb){au.onAuthStateChanged(cb)},
+  login:function(){var pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});return au.signInWithPopup(pr).catch(function(e){if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'))return au.signInWithRedirect(pr);throw e})},
+  logout:function(){return au.signOut()}
+ };
+}
+function useDemo(){
+ DEMO=true;var K='ys-demo-v1',M={},subsW=[];
+ try{M=JSON.parse(ls(K))||{}}catch(e){M={}}
+ function save(){try{localStorage.setItem(K,JSON.stringify(M))}catch(e){toast('체험용 저장 공간이 가득 찼어요')}}
+ function seed(){
+  var c3='c3demo',c4='c4demo',b3='b3demo',b4='b4demo',b4o='b4old';
+  function acts(t){return[{id:rid(8),title:'낱말 뜻 알아보기',prompt:'『'+t+'』에서 뜻을 잘 모르는 낱말을 세 개 찾아 뜻을 알아봅시다.',mode:'photo'},{id:rid(8),title:'인물의 마음 살펴보기',prompt:'중심인물의 마음이 가장 크게 바뀐 장면을 찾고, 그때 인물의 마음이 어떻게 바뀌었는지 생각해 봅시다.',mode:'both'},{id:rid(8),title:'생각 글쓰기',prompt:'책을 읽고 새롭게 알게 된 점과 내 생각을 글로 정리해 봅시다.',mode:'both'}]}
+  M['config/app']={name:'윤선쌤의 독서수업'};
+  M['classes/'+c3]={name:'3학년 온라인반',grade:'3학년',when:'',book:b3,books:[b3],active:true};
+  M['classes/'+c4]={name:'4학년 목요일반',grade:'4학년',when:'목요일 저녁 7시',book:b4,books:[b4o,b4],active:true};
+  M['books/'+b3]={cid:c3,title:'화요일의 두꺼비',acts:acts('화요일의 두꺼비')};
+  M['books/'+b4o]={cid:c4,title:'콩닥콩닥 짝 바꾸는 날',acts:acts('콩닥콩닥 짝 바꾸는 날')};
+  M['books/'+b4]={cid:c4,title:'정약용',acts:acts('정약용')};
+  [['hayundemo',c3,'하윤','1111','5111'],['seojundemo',c3,'서준','1112','5112'],['jiwoodemo',c4,'지우','2221','6221'],['dohyundemo',c4,'도현','2222','6222']].forEach(function(r){M['students/'+r[0]]={cid:r[1],name:r[2],pin:r[3],ppin:r[4]}});
+  save();
+ }
+ if(!M['config/app'])seed();
+ function wrap(p){var d=JSON.parse(JSON.stringify(M[p]));d.id=p.split('/').pop();d._path=p;return d}
+ function kids(c){var n=c.split('/').length+1;return Object.keys(M).filter(function(p){return p.indexOf(c+'/')===0&&p.split('/').length===n}).map(wrap)}
+ function group(n){return Object.keys(M).filter(function(p){var a=p.split('/');return a.length>=2&&a[a.length-2]===n}).map(wrap)}
+ function fire(){subsW.forEach(function(w){w.cb(w.g?group(w.c):kids(w.c))})}
+ var authCb=null,user=JSON.parse(ls('ys-demo-user')||'null');
+ DB={
+  get:function(p){return Promise.resolve(M[p]?wrap(p):null)},
+  set:function(p,d){M[p]=Object.assign(M[p]||{},JSON.parse(JSON.stringify(d)));save();setTimeout(fire);return Promise.resolve()},
+  put:function(p,d){M[p]=JSON.parse(JSON.stringify(d));save();setTimeout(fire);return Promise.resolve()},
+  del:function(p){delete M[p];save();setTimeout(fire);return Promise.resolve()},
+  list:function(c){return Promise.resolve(kids(c))},
+  watch:function(c,cb){var w={c:c,cb:cb};subsW.push(w);setTimeout(function(){cb(kids(c))});return function(){subsW.splice(subsW.indexOf(w),1)}},
+  watchGroup:function(n,cb){var w={c:n,cb:cb,g:1};subsW.push(w);setTimeout(function(){cb(group(n))});return function(){subsW.splice(subsW.indexOf(w),1)}},
+  onAuth:function(cb){authCb=cb;setTimeout(function(){cb(user)})},
+  login:function(){user={email:'teacher@demo',emailVerified:true};ls('ys-demo-user',JSON.stringify(user));authCb&&authCb(user);return Promise.resolve()},
+  logout:function(){user=null;ls('ys-demo-user',null);authCb&&authCb(null);return Promise.resolve()},
+  reset:function(){M={};seed();fire()}
+ };
+}
+try{if(window.firebase&&firebase.initializeApp&&!/[?&]demo=1/.test(location.search))useFirebase();else useDemo()}catch(e){console.error(e);useDemo()}
+
+/* ───── 상태 ───── */
+var app=document.getElementById('app');
+var APPNAME='윤선쌤의 독서수업';
+var V={v:'loading'};
+var T=null;   // 선생님 데이터 {classes,books,students,subs}
+var S=null;   // 학생 데이터 {tok,parent,stu,cls,books,subs}
+var IMG={};   // 사진 캐시
+var pending='',unsub=[];
+function base(){return location.origin+location.pathname}
+function go(v){V=v;render();window.scrollTo(0,0)}
+function chip(st){return'<span class="chip '+ST[st][1]+'">'+ST[st][0]+'</span>'}
+function bar(title,back,right){return'<div class="bar"><div class="wrap">'+(back?'<button data-act="back" data-to="'+back+'" aria-label="뒤로">←</button>':'')+'<h2>'+esc(title)+'</h2>'+(right||'')+'</div></div>'}
+function demoBar(){return DEMO?'<div class="demo">체험용 화면입니다. 기록은 이 기기에만 저장됩니다.</div>':''}
+
+function render(){
+ document.title=APPNAME;
+ var f={loading:vLoading,home:vHome,pin:vPin,bad:vBad,student:vStudent,shelf:vShelf,act:vAct,teacher:vTeacher,review:vReview,klass:vKlass,bookEdit:vBookEdit}[V.v];
+ app.innerHTML=demoBar()+f();
+ var p=document.getElementById('pinIn');if(p){p.focus();p.addEventListener('keydown',function(e){if(e.key==='Enter')checkPin()})}
+ loadImgs();
+}
+function vLoading(){return'<header class="hero"><div class="wrap"><h1>'+esc(APPNAME)+'</h1><p>불러오는 중입니다…</p></div></header>'}
+function vBad(){return'<header class="hero"><div class="wrap"><h1>'+esc(APPNAME)+'</h1></div></header><main class="wrap"><p>링크가 맞지 않거나 삭제된 학생입니다. 선생님이 보내 주신 링크를 다시 열어 주세요.</p><button data-act="forget">처음 화면으로</button></main>'}
+function vHome(){
+ return'<header class="hero"><div class="wrap"><h1>'+esc(APPNAME)+'</h1><p>독서수업 활동을 올리고 첨삭을 받는 곳입니다</p></div></header><main class="wrap">'+
+ '<div class="card"><h3>학생과 학부모님</h3><p style="margin:6px 0 0">선생님이 카톡으로 보내 드린 <b>개인 링크</b>를 눌러 들어와 주세요. 링크를 연 뒤 홈 화면에 추가해 두면 다음부터 바로 열 수 있습니다.</p></div>'+
+ '<div class="card sec"><h3>선생님</h3><p class="muted">선생님 구글 계정으로 로그인합니다.</p><button class="btn" data-act="login">구글로 로그인</button></div></main>';
+}
+
+/* ───── 학생·학부모 ───── */
+function startStudent(tok,parent){
+ V={v:'loading'};render();
+ Promise.all([DB.get('students/'+tok),DB.get('config/app')]).then(function(r){
+  if(r[1]&&r[1].name)APPNAME=r[1].name;
+  var stu=r[0];if(!stu)return go({v:'bad'});
+  return DB.get('classes/'+stu.cid).then(function(cls){
+   cls=cls||{name:'',books:[]};
+   return Promise.all((cls.books||[]).map(function(b){return DB.get('books/'+b)})).then(function(bs){
+    S={tok:tok,parent:parent,stu:stu,cls:cls,books:bs.filter(Boolean),subs:{}};
+    var ok=ls('ys-ok-'+tok+(parent?'p':''));
+    if(ok&&Date.now()-(+ok)<30*864e5){watchMine();go({v:'student'})}else go({v:'pin'});
+   });
+  });
+ }).catch(function(e){console.error(e);go({v:'bad'})});
+}
+function watchMine(){unsub.forEach(function(u){u()});unsub=[DB.watch('students/'+S.tok+'/subs',function(list){S.subs={};list.forEach(function(x){S.subs[x.id]=x});if(['student','shelf','act'].indexOf(V.v)>=0&&!document.activeElement.matches('textarea'))render()})]}
+function vPin(){
+ var who=S.parent?S.stu.name+' 학부모님':S.stu.name;
+ return'<header class="hero"><div class="wrap"><h1>'+esc(APPNAME)+'</h1></div></header><div class="pin"><h2>'+esc(who)+'</h2><p class="muted">'+(S.parent?'학부모 비밀번호':'비밀번호')+' 4자리를 넣어 주세요</p><input id="pinIn" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" style="-webkit-text-security:disc" aria-label="비밀번호"><button class="btn" data-act="pin">들어가기</button></div>';
+}
+function checkPin(){
+ var v=document.getElementById('pinIn').value,k='ys-lock-'+S.tok+(S.parent?'p':''),L={n:0,until:0};
+ try{L=JSON.parse(ls(k))||L}catch(e){}
+ if(Date.now()<L.until){toast('잠시 잠겼어요. '+Math.ceil((L.until-Date.now())/60000)+'분 뒤에 다시 해 주세요.');return}
+ var ok=v===(S.parent?S.stu.ppin:S.stu.pin);
+ if(!ok){L.n++;if(L.n>=5){L.until=Date.now()+5*60000;L.n=0;toast('5번 틀려서 5분 동안 잠겼어요')}else toast('비밀번호가 달라요 ('+L.n+'/5)');ls(k,JSON.stringify(L));return}
+ ls(k,null);ls('ys-ok-'+S.tok+(S.parent?'p':''),String(Date.now()));watchMine();go({v:'student'});
+}
+function sid(b,a){return b+'_'+a}
+function stOf(b,a){var x=S.subs[sid(b,a)];return x?x.st:'none'}
+function curBook(){for(var i=0;i<S.books.length;i++)if(S.books[i].id===S.cls.book)return S.books[i];return null}
+function vStudent(){
+ var b=curBook(),ro=S.parent,done=0;
+ if(b)b.acts.forEach(function(a){if(stOf(b.id,a.id)==='ok')done++});
+ var past=S.books.filter(function(x){return x.id!==S.cls.book}).reverse();
+ var h=bar((ro?S.stu.name+' 학부모님':S.stu.name)+' · '+(S.cls.name||''),null,'<button data-act="forget" class="muted">나가기</button>')+'<main class="wrap">';
+ if(b){h+='<div class="card"><p class="muted" style="margin:0">지금 읽는 책</p><h2 style="font-size:26px;margin:2px 0 6px">『'+esc(b.title)+'』</h2><p class="muted" style="margin:0">활동 '+b.acts.length+'개 중 '+done+'개 완료</p></div><div class="list">'+
+  b.acts.map(function(a){return'<button class="item" data-act="open" data-b="'+b.id+'" data-a="'+a.id+'"><div class="t"><b>'+esc(a.title)+'</b><span class="muted">'+MODES[a.mode]+'</span></div>'+chip(stOf(b.id,a.id))+'</button>'}).join('')+'</div>'}
+ else h+='<p>아직 이번 책이 정해지지 않았습니다.</p>';
+ h+='<div class="sec"><h3>지난 책</h3>'+(past.length?'<div class="list">'+past.map(function(x){var n=0;x.acts.forEach(function(a){if(stOf(x.id,a.id)==='ok')n++});return'<button class="item" data-act="shelf" data-b="'+x.id+'"><div class="t"><b>『'+esc(x.title)+'』</b><span class="muted">활동 '+x.acts.length+'개 중 '+n+'개 완료</span></div>›</button>'}).join('')+'</div>':'<p class="muted">아직 지난 책이 없습니다.</p>')+'</div>';
+ if(ro)h+='<p class="note">학부모 화면에서는 기록을 볼 수만 있습니다.</p>';
+ return h+'</main>';
+}
+function bookOf(id){for(var i=0;i<S.books.length;i++)if(S.books[i].id===id)return S.books[i];return null}
+function vShelf(){var b=bookOf(V.b);return bar('『'+b.title+'』','student')+'<main class="wrap"><div class="list">'+b.acts.map(function(a){return'<button class="item" data-act="open" data-b="'+b.id+'" data-a="'+a.id+'"><div class="t"><b>'+esc(a.title)+'</b></div>'+chip(stOf(b.id,a.id))+'</button>'}).join('')+'</div></main>'}
+function logHtml(x,name,tok){
+ if(!x||!x.log||!x.log.length)return'<p class="muted">아직 올린 것이 없습니다.</p>';
+ var n=0;return'<div class="log">'+x.log.map(function(m){var h=m.w==='s'?(++n)+'번째 제출 · '+esc(name)+' · '+esc(m.at):'선생님 첨삭 · '+esc(m.at)+(m.st&&ST[m.st]?' · '+ST[m.st][0]:'');
+  return'<div class="msg '+(m.w==='t'?'t':'s')+'"><div class="h">'+h+'</div>'+(m.img?'<img alt="'+esc(name)+'의 활동지 사진" data-img="'+esc(tok+'/'+m.img)+'" data-act="zoom">':'')+(m.text?'<p>'+esc(m.text)+'</p>':'')+'</div>'}).join('')+'</div>';
+}
+function loadImgs(){
+ [].forEach.call(document.querySelectorAll('img[data-img]'),function(im){
+  var k=im.getAttribute('data-img'),p=k.split('/');
+  if(IMG[k]){im.src=IMG[k];return}
+  DB.get('students/'+p[0]+'/imgs/'+p[1]).then(function(d){if(d&&d.d){IMG[k]=d.d;im.src=d.d}else im.alt='사진을 불러오지 못했습니다'});
+ });
+}
+function vAct(){
+ var b=bookOf(V.b),a=b.acts.filter(function(q){return q.id===V.a})[0],x=S.subs[sid(b.id,a.id)],st=x?x.st:'none',ro=S.parent,can=!ro&&st!=='wait'&&st!=='ok',form='';
+ if(can)form='<div class="sec"><h3>'+(st==='redo'?'고쳐서 다시 올리기':'올리기')+'</h3><div class="form">'+
+  (a.mode!=='text'?'<label>활동지 사진<input type="file" id="ph" accept="image/*"></label><div id="pv"></div>':'')+
+  (a.mode!=='photo'?'<label>'+(a.mode==='both'?'글로 쓰기 (사진 대신 써도 됩니다)':'글로 쓰기')+'<textarea id="tx" placeholder="여기에 써 주세요"></textarea></label>':'')+
+  '<button class="btn" data-act="send">선생님께 보내기</button></div></div>';
+ return bar(a.title,V.from||'student')+'<main class="wrap"><p class="muted" style="margin:0">『'+esc(b.title)+'』</p><div class="row" style="justify-content:space-between;margin:4px 0 10px"><h2 style="font-size:24px">'+esc(a.title)+'</h2>'+chip(st)+'</div>'+
+ (a.prompt?'<div class="prompt">'+esc(a.prompt)+'</div>':'')+'<div class="sec"><h3>기록</h3>'+logHtml(x,S.stu.name,S.tok)+'</div>'+
+ (st==='wait'&&!ro?'<p class="muted">선생님이 확인하고 있습니다. 첨삭이 오면 여기에 보입니다.</p>':'')+form+'</main>';
+}
+function shrink(file,cb){
+ var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){
+  var m=1100,sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+  var q=.72,u=c.toDataURL('image/jpeg',q);while(u.length>700000&&q>.3){q-=.1;u=c.toDataURL('image/jpeg',q)}cb(u)};im.onerror=function(){cb('')};im.src=r.result};r.readAsDataURL(file);
+}
+function send(btn){
+ var tx=(document.getElementById('tx')||{value:''}).value.trim();
+ if(!pending&&!tx){toast('사진이나 글을 넣어 주세요');return}
+ btn.disabled=true;btn.textContent='보내는 중…';
+ var b=bookOf(V.b),a=b.acts.filter(function(q){return q.id===V.a})[0],key=sid(b.id,a.id),old=S.subs[key],log=(old&&old.log?old.log.slice():[]),entry={w:'s',at:now()};
+ if(tx)entry.text=tx;
+ var step=Promise.resolve();
+ if(pending){var iid=rid(16);entry.img=iid;var d=pending;step=DB.put('students/'+S.tok+'/imgs/'+iid,{d:d,at:now()}).then(function(){IMG[S.tok+'/'+iid]=d})}
+ step.then(function(){log.push(entry);return DB.put('students/'+S.tok+'/subs/'+key,{bid:b.id,aid:a.id,title:a.title,book:b.title,st:'wait',log:log,sid:S.tok,cid:S.stu.cid,name:S.stu.name,upd:now()})})
+ .then(function(){pending='';toast('선생님께 보냈어요');S.subs[key]={id:key,st:'wait',log:log};render()})
+ .catch(function(e){fail(e);btn.disabled=false;btn.textContent='선생님께 보내기'});
+}
+
+/* ───── 선생님 ───── */
+function startTeacher(user){
+ V={v:'loading'};render();
+ Promise.all([DB.list('classes'),DB.list('books'),DB.list('students'),DB.get('config/app')]).then(function(r){
+  T={classes:r[0],books:r[1],students:r[2],subs:[]};if(r[3]&&r[3].name)APPNAME=r[3].name;T.email=user.email;
+  unsub.forEach(function(u){u()});
+  unsub=[DB.watchGroup('subs',function(list){T.subs=list;if(['teacher','klass'].indexOf(V.v)>=0)render()})];
+  go({v:'teacher',tab:'new'});
+ }).catch(function(e){console.error(e);var denied=e&&e.code==='permission-denied';if(denied){DB.logout();go({v:'home'});toast('관리자로 등록된 계정이 아니에요: '+(user.email||''));return}app.innerHTML='<main class="wrap"><p>자료를 불러오지 못했어요. 인터넷 연결과 Firestore 보안 규칙을 확인해 주세요.</p><button data-act="logout">로그아웃</button></main>'});
+}
+function C(id){return T.classes.filter(function(c){return c.id===id})[0]}
+function B(id){return T.books.filter(function(b){return b.id===id})[0]}
+function P(id){return T.students.filter(function(s){return s.id===id})[0]}
+function subOf(tok,b,a){return T.subs.filter(function(x){return x.sid===tok&&x.bid===b&&x.aid===a})[0]}
+function last(x){return x.log&&x.log.length?x.log[x.log.length-1].at:''}
+function vTeacher(){
+ var t=V.tab,waits=T.subs.filter(function(x){return x.st==='wait'&&P(x.sid)});
+ var h=bar('선생님 · '+APPNAME,null,'<button data-act="logout" class="muted">로그아웃</button>')+'<main class="wrap"><div class="tabs">'+[['new','새로 올라온 것'+(waits.length?' <span class="badge">'+waits.length+'</span>':'')],['cls','반 관리'],['set','설정']].map(function(k){return'<button class="'+(k[0]===t?'on':'')+'" data-act="tab" data-tab="'+k[0]+'">'+k[1]+'</button>'}).join('')+'</div>';
+ if(t==='new'){
+  var f=V.f||'all',list=waits.filter(function(x){return f==='all'||x.cid===f}).sort(function(a,b){return last(a)<last(b)?-1:1});
+  h+='<div class="row" style="margin-top:12px"><select id="flt" aria-label="반 고르기" style="max-width:260px"><option value="all">모든 반</option>'+T.classes.filter(function(c){return c.active}).map(function(c){return'<option value="'+c.id+'"'+(f===c.id?' selected':'')+'>'+esc(c.name)+'</option>'}).join('')+'</select><span class="muted">오래된 것부터 보입니다</span></div>'+
+  (list.length?'<div class="list">'+list.map(function(x){var n=x.log.filter(function(m){return m.w==='s'}).length,c=C(x.cid);return'<button class="item" data-act="rv" data-p="'+esc(x._path)+'"><div class="t"><b>'+esc(x.name)+' · '+esc(x.title)+'</b><span class="muted">'+esc(c?c.name:'')+' · 『'+esc(x.book)+'』 · '+(n>1?n+'번째 제출':'첫 제출')+' · '+esc(last(x))+'</span></div>›</button>'}).join('')+'</div>':'<p style="margin-top:16px">확인할 제출물이 없습니다.</p>');
+ }
+ if(t==='cls'){
+  h+='<div class="list">'+T.classes.map(function(c){var n=T.students.filter(function(s){return s.cid===c.id}).length,b=B(c.book);return'<button class="item" data-act="klass" data-id="'+c.id+'"><div class="t"><b>'+esc(c.name)+(c.active?'':' (종료)')+'</b><span class="muted">'+esc(c.grade||'')+(c.when?' · '+esc(c.when):'')+' · 학생 '+n+'명'+(b?' · 『'+esc(b.title)+'』':'')+'</span></div>›</button>'}).join('')+'</div>'+(T.classes.length?'':'<p>아직 반이 없습니다. 아래에서 첫 반을 만들어 주세요.</p>')+
+  '<div class="sec card"><h3 style="margin-bottom:10px">새 반 만들기</h3><div class="form"><div class="two"><label>반 이름<input id="nc" placeholder="예: 4학년 목요일반"></label><label>학년<input id="ng" placeholder="예: 4학년"></label></div><label>수업 요일·시간<input id="nw" placeholder="예: 목요일 저녁 7시"></label><button class="btn" data-act="addCls">반 만들기</button></div></div>';
+ }
+ if(t==='set'){
+  h+='<div class="sec card"><div class="form"><label>앱 이름<input id="an" value="'+esc(APPNAME)+'"></label><p class="muted" style="margin:0">홈 화면에 이미 추가한 아이콘 이름은 바뀌지 않습니다. 아이콘을 지우고 다시 추가하면 바뀝니다.</p><button class="btn" data-act="saveName">이름 저장</button></div></div>'+
+  '<div class="sec card"><p style="margin:0">로그인한 계정: '+esc(T.email)+'</p></div>'+
+  (DEMO?'<div class="sec card"><h3 style="margin-bottom:8px">체험용 데이터</h3><button class="warn" data-act="reset">처음 상태로 돌리기</button></div>':'');
+ }
+ return h+'</main>';
+}
+function vReview(){
+ var x=T.subs.filter(function(q){return q._path===V.p})[0];if(!x)return bar('제출물','teacher')+'<main class="wrap"><p>제출물을 찾지 못했습니다.</p></main>';
+ var b=B(x.bid),a=b?b.acts.filter(function(q){return q.id===x.aid})[0]:null,c=C(x.cid);
+ return bar(x.name+' · '+x.title,'teacher')+'<main class="wrap"><p class="muted" style="margin:0">'+esc(c?c.name:'')+' · 『'+esc(x.book)+'』</p>'+(a&&a.prompt?'<div class="prompt" style="margin-top:8px">'+esc(a.prompt)+'</div>':'')+
+ '<div class="sec"><h3>기록</h3>'+logHtml(x,x.name,x.sid)+'</div>'+
+ (x.st==='wait'?'<div class="sec card"><div class="form"><label>첨삭<textarea id="cm" placeholder="잘한 점과 고칠 점을 써 주세요"></textarea></label><div class="two"><button class="btn2" data-act="judge" data-st="redo">다시 써 보기 요청</button><button class="btn" data-act="judge" data-st="ok">완료로 보내기</button></div><p class="muted" style="margin:0">다시 써 보기를 보내면 학생이 고쳐서 다시 올릴 수 있습니다.</p></div></div>':'<p class="muted">이미 처리한 제출물입니다.</p>')+'</main>';
+}
+function vKlass(){
+ var c=C(V.id),ss=T.students.filter(function(s){return s.cid===c.id}).sort(function(a,b){return a.name<b.name?-1:1}),bs=(c.books||[]).map(B).filter(Boolean),b=B(c.book),prog='';
+ if(b&&ss.length)prog='<div class="sec"><h3>『'+esc(b.title)+'』 진행 상황</h3><div class="scroll"><table><thead><tr><th>학생</th>'+b.acts.map(function(a){return'<th>'+esc(a.title)+'</th>'}).join('')+'</tr></thead><tbody>'+ss.map(function(s){return'<tr><td>'+esc(s.name)+'</td>'+b.acts.map(function(a){var x=subOf(s.id,b.id,a.id),st=x?x.st:'none';return'<td>'+(st==='none'?'<span class="muted">–</span>':chip(st))+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div></div>';
+ return bar(c.name,'teacher')+'<main class="wrap">'+
+ '<div class="card"><div class="form"><div class="two"><label>반 이름<input id="ec" value="'+esc(c.name)+'"></label><label>학년<input id="eg" value="'+esc(c.grade||'')+'"></label></div><label>수업 요일·시간<input id="ew" value="'+esc(c.when||'')+'"></label><div class="row"><button class="btn" data-act="saveCls">반 정보 저장</button><button data-act="toggleCls">'+(c.active?'반 종료하기':'반 다시 열기')+'</button></div><p class="muted" style="margin:0">종료한 반은 목록에서 (종료)로 표시되고, 기록은 그대로 남습니다.</p></div></div>'+prog+
+ '<div class="sec"><h3>학생</h3><div class="list">'+ss.map(function(s){return'<div class="item"><div class="t"><b>'+esc(s.name)+'</b><span class="muted">학생 비밀번호 '+esc(s.pin)+' · 학부모 비밀번호 '+esc(s.ppin)+'</span></div><button class="btn2" data-act="copy" data-id="'+s.id+'">안내 문자 복사</button><button data-act="newPin" data-id="'+s.id+'">새 비밀번호</button><button class="warn" data-act="delStu" data-id="'+s.id+'">삭제</button></div>'}).join('')+'</div><div id="cbx"></div>'+
+ '<div class="row"><input id="ns" placeholder="학생 이름" style="flex:1 1 180px"><button class="btn" data-act="addStu">학생 추가</button></div><p class="muted">학생을 추가하면 개인 링크와 비밀번호가 자동으로 만들어집니다. \'안내 문자 복사\'를 눌러 카톡에 붙여 넣어 보내시면 됩니다.</p></div>'+
+ '<div class="sec"><h3>책</h3><div class="list">'+bs.map(function(x){return'<div class="item"><div class="t"><b>『'+esc(x.title)+'』'+(x.id===c.book?' <span class="chip c-ok">지금 읽는 책</span>':'')+'</b><span class="muted">활동 '+x.acts.length+'개</span></div>'+(x.id===c.book?'':'<button data-act="setBook" data-id="'+x.id+'">이번 책으로</button>')+'<button class="btn" data-act="bookEdit" data-id="'+x.id+'">활동 편집</button></div>'}).join('')+'</div>'+
+ '<div class="row"><input id="nb" placeholder="새 책 제목" style="flex:1 1 180px"><button class="btn" data-act="addBook">책 추가</button></div></div></main>';
+}
+function vBookEdit(){
+ var b=B(V.id);
+ function opt(m){return Object.keys(MODES).map(function(k){return'<option value="'+k+'"'+(k===m?' selected':'')+'>'+MODES[k]+'</option>'}).join('')}
+ return bar('『'+b.title+'』 활동','klass')+'<main class="wrap"><div class="card"><div class="row"><input id="bt" value="'+esc(b.title)+'" aria-label="책 제목" style="flex:1 1 200px"><button class="btn" data-act="saveBook">제목 저장</button></div></div><div class="list">'+
+ b.acts.map(function(a,i){return'<div class="card"><div class="form"><label>'+(i+1)+'. 활동 제목<input id="at-'+a.id+'" value="'+esc(a.title)+'"></label><label>제시문<textarea id="ap-'+a.id+'" style="min-height:80px">'+esc(a.prompt)+'</textarea></label><label>제출 방식<select id="am-'+a.id+'">'+opt(a.mode)+'</select></label><div class="row"><button class="btn" data-act="saveAct" data-id="'+a.id+'">저장</button><button data-act="mv" data-id="'+a.id+'" data-d="-1"'+(i?'':' disabled')+'>위로</button><button data-act="mv" data-id="'+a.id+'" data-d="1"'+(i<b.acts.length-1?'':' disabled')+'>아래로</button><button class="warn" data-act="delAct" data-id="'+a.id+'">삭제</button></div></div></div>'}).join('')+'</div>'+
+ '<div class="sec card"><h3 style="margin-bottom:10px">활동 추가</h3><div class="form"><label>활동 제목<input id="nat" placeholder="교재 속 활동 제목"></label><label>제시문<textarea id="nap" style="min-height:80px" placeholder="예: 인물이 그렇게 행동한 까닭을 생각해 봅시다."></textarea></label><label>제출 방식<select id="nam">'+opt('photo')+'</select></label><button class="btn" data-act="addAct">활동 추가</button></div></div></main>';
+}
+function inviteText(s){
+ var c=C(s.cid),u=base()+'?s='+s.id;
+ return'['+APPNAME+'] '+(c?c.name+' ':'')+s.name+' 학생 안내입니다.\n\n■ 학생용 링크\n'+u+'\n학생 비밀번호: '+s.pin+'\n\n■ 학부모님용 링크 (기록 보기)\n'+u+'&p=1\n학부모 비밀번호: '+s.ppin+'\n\n링크를 연 뒤 브라우저 메뉴에서 \'홈 화면에 추가\'를 누르시면 다음부터 앱처럼 바로 열 수 있습니다.';
+}
+function save(p,d,msg){return DB.set(p,d).then(function(){if(msg)toast(msg)})}
+
+/* ───── 이벤트 ───── */
+function val(id){var e=document.getElementById(id);return e?e.value.trim():''}
+app.addEventListener('change',function(e){
+ if(e.target.id==='flt'){V.f=e.target.value;render();return}
+ if(e.target.id==='ph'&&e.target.files[0]){var pv=document.getElementById('pv');pv.innerHTML='<p class="muted">사진을 준비하는 중…</p>';shrink(e.target.files[0],function(u){pending=u;pv.innerHTML=u?'<img src="'+u+'" alt="올릴 사진 미리 보기" style="max-width:100%;max-height:320px;border-radius:10px">':'<p class="muted">사진을 읽지 못했어요. 다른 사진을 골라 주세요.</p>'})}
+});
+app.addEventListener('click',function(e){
+ var b=e.target.closest('[data-act]');if(!b)return;var a=b.getAttribute('data-act'),d=b.dataset;
+ if(a==='zoom'){if(!b.src)return;var z=document.createElement('div');z.className='zoom';z.innerHTML='<img alt="">';z.firstChild.src=b.src;z.onclick=function(){z.remove()};document.body.appendChild(z);return}
+ if(a==='back'){var to=d.to;if(to==='student')return go({v:'student'});if(to==='shelf')return go({v:'shelf',b:V.b});if(to==='teacher')return go({v:'teacher',tab:V.tab||'new',f:V.f});if(to==='klass')return go({v:'klass',id:B(V.id).cid,tab:'cls'});return}
+ if(a==='forget'){ls('ys-tok',null);S=null;unsub.forEach(function(u){u()});unsub=[];history.replaceState(null,'',base());return go({v:'home'})}
+ if(a==='login'){DB.login().catch(function(err){console.error(err);toast('로그인하지 못했어요. 다시 해 주세요.')});return}
+ if(a==='logout'){DB.logout();T=null;return go({v:'home'})}
+ if(a==='pin')return checkPin();
+ if(a==='open'){pending='';return go({v:'act',b:d.b,a:d.a,from:V.v==='shelf'?'shelf':'student'})}
+ if(a==='shelf')return go({v:'shelf',b:d.b});
+ if(a==='send')return send(b);
+ /* 선생님 */
+ if(!T)return;
+ if(a==='tab')return go({v:'teacher',tab:d.tab,f:V.f});
+ if(a==='rv')return go({v:'review',p:d.p,tab:'new',f:V.f});
+ if(a==='judge'){var x=T.subs.filter(function(q){return q._path===V.p})[0],cm=val('cm');if(d.st==='redo'&&!cm){toast('다시 써 보기를 요청할 때는 첨삭을 써 주세요');return}
+  var log=x.log.slice(),en={w:'t',at:now(),st:d.st};if(cm)en.text=cm;log.push(en);b.disabled=true;
+  DB.set(x._path,{log:log,st:d.st,upd:now()}).then(function(){x.log=log;x.st=d.st;toast(d.st==='ok'?'완료로 보냈어요':'다시 써 보기를 요청했어요');go({v:'teacher',tab:'new',f:V.f})}).catch(function(er){fail(er);b.disabled=false});return}
+ if(a==='addCls'){var n=val('nc');if(!n){toast('반 이름을 넣어 주세요');return}var id=rid(12),c={name:n,grade:val('ng'),when:val('nw'),book:'',books:[],active:true};
+  DB.put('classes/'+id,c).then(function(){c.id=id;T.classes.push(c);toast('반을 만들었어요');render()}).catch(fail);return}
+ if(a==='klass')return go({v:'klass',id:d.id,tab:'cls'});
+ var cl=V.v==='klass'?C(V.id):null;
+ if(a==='saveCls'){var nn=val('ec');if(!nn){toast('반 이름을 넣어 주세요');return}var up={name:nn,grade:val('eg'),when:val('ew')};save('classes/'+cl.id,up,'저장했어요').then(function(){Object.assign(cl,up);render()}).catch(fail);return}
+ if(a==='toggleCls'){save('classes/'+cl.id,{active:!cl.active},cl.active?'반을 종료했어요':'반을 다시 열었어요').then(function(){cl.active=!cl.active;render()}).catch(fail);return}
+ if(a==='addStu'){var sn=val('ns');if(!sn){toast('학생 이름을 넣어 주세요');return}var tok=rid(24),st={cid:cl.id,name:sn,pin:pin4(),ppin:pin4()};
+  DB.put('students/'+tok,st).then(function(){st.id=tok;T.students.push(st);toast(sn+' 학생을 추가했어요');render()}).catch(fail);return}
+ if(a==='copy'){var s=P(d.id),txt=inviteText(s);
+  var show=function(){var bx=document.getElementById('cbx');bx.innerHTML='<div class="card"><p style="margin:0 0 6px">아래 글을 길게 눌러 복사해 주세요.</p><textarea class="copybox" readonly></textarea></div>';var ta=bx.querySelector('textarea');ta.value=txt;ta.focus();ta.select()};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){toast('복사했어요. 카톡에 붙여 넣어 보내 주세요.')},show);else show();return}
+ if(a==='newPin'){var s2=P(d.id),np={pin:pin4(),ppin:pin4()};save('students/'+s2.id,np,'새 비밀번호를 만들었어요').then(function(){Object.assign(s2,np);render()}).catch(fail);return}
+ if(a==='delStu'){if(d.sure!=='1'){d.sure='1';b.textContent='한 번 더 누르면 삭제';return}var s3=P(d.id),pre='students/'+s3.id;
+  Promise.all([DB.list(pre+'/subs'),DB.list(pre+'/imgs')]).then(function(r){return Promise.all(r[0].concat(r[1]).map(function(q){return DB.del(q._path)}))}).then(function(){return DB.del(pre)})
+  .then(function(){T.students=T.students.filter(function(q){return q.id!==s3.id});toast('삭제했어요');render()}).catch(fail);return}
+ if(a==='addBook'){var bt=val('nb').replace(/^『|』$/g,'');if(!bt){toast('책 제목을 넣어 주세요');return}var bid=rid(12),nb={cid:cl.id,title:bt,acts:[]},books=(cl.books||[]).concat([bid]),cu={books:books};if(!cl.book)cu.book=bid;
+  DB.put('books/'+bid,nb).then(function(){return DB.set('classes/'+cl.id,cu)}).then(function(){nb.id=bid;T.books.push(nb);Object.assign(cl,cu);go({v:'bookEdit',id:bid,tab:'cls'})}).catch(fail);return}
+ if(a==='setBook'){save('classes/'+cl.id,{book:d.id},'이번 책을 바꿨어요').then(function(){cl.book=d.id;render()}).catch(fail);return}
+ if(a==='bookEdit')return go({v:'bookEdit',id:d.id,tab:'cls'});
+ var bk=V.v==='bookEdit'?B(V.id):null;
+ function putActs(acts,msg){return save('books/'+bk.id,{acts:acts},msg).then(function(){bk.acts=acts;render()}).catch(fail)}
+ if(a==='saveBook'){var t2=val('bt').replace(/^『|』$/g,'');if(!t2)return;save('books/'+bk.id,{title:t2},'저장했어요').then(function(){bk.title=t2;render()}).catch(fail);return}
+ if(a==='saveAct'){var t3=val('at-'+d.id);if(!t3){toast('활동 제목을 넣어 주세요');return}var acts=bk.acts.map(function(q){return q.id===d.id?{id:q.id,title:t3,prompt:val('ap-'+d.id),mode:document.getElementById('am-'+d.id).value}:q});return putActs(acts,'저장했어요')}
+ if(a==='addAct'){var t4=val('nat');if(!t4){toast('활동 제목을 넣어 주세요');return}return putActs(bk.acts.concat([{id:rid(8),title:t4,prompt:val('nap'),mode:document.getElementById('nam').value}]),'활동을 추가했어요')}
+ if(a==='mv'){var ac=bk.acts.slice(),i=-1;ac.forEach(function(q,k){if(q.id===d.id)i=k});var j=i+(+d.d),tmp=ac[i];ac[i]=ac[j];ac[j]=tmp;return putActs(ac)}
+ if(a==='delAct'){if(d.sure!=='1'){d.sure='1';b.textContent='한 번 더 누르면 삭제';return}return putActs(bk.acts.filter(function(q){return q.id!==d.id}),'삭제했어요')}
+ if(a==='saveName'){var an=val('an');if(!an){toast('앱 이름을 넣어 주세요');return}save('config/app',{name:an},'앱 이름을 바꿨어요').then(function(){APPNAME=an;render()}).catch(fail);return}
+ if(a==='reset'&&DEMO){if(d.sure!=='1'){d.sure='1';b.textContent='한 번 더 누르면 지워집니다';return}DB.reset();DB.logout();T=null;return go({v:'home'})}
+});
+
+/* ───── 시작 ───── */
+var q=location.search,mt=q.match(/[?&]s=([a-z0-9]+)/),parent=/[?&]p=1/.test(q),tok=null;
+var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+if(mt){tok=mt[1];ls('ys-tok',tok+(parent?'|p':''))}else if(standalone){var sv=ls('ys-tok');if(sv){tok=sv.split('|')[0];parent=sv.indexOf('|p')>0}}
+if(tok){startStudent(tok,parent)}
+else{
+ DB.get('config/app').then(function(c){if(c&&c.name)APPNAME=c.name}).catch(function(){}).then(function(){
+  DB.onAuth(function(u){
+   if(u)return startTeacher(u);
+   go({v:'home'});
+  });
+ });
+}
+})();
+</script>
+</body>
+</html>
